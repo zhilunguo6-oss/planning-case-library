@@ -1,0 +1,22 @@
+{
+  "name": "planning-case-library",
+  "version": "1.0.0",
+  "scripts": {
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "@dcloudio/uni-app": "3.0.0-alpha-5010120260525001",
+    "@dcloudio/uni-components": "3.0.0-alpha-5010120260525001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5010120260525001",
+    "@dcloudio/uni-ui": "^1.5.0"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-5010120260525001",
+    "@dcloudio/uni-helper-json": "*",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5010120260525001",
+    "sass": "^1.70.0",
+    "vite": "5.2.8"
+  }
+}
