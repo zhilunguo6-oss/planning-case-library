@@ -4,7 +4,7 @@
     {
       "id": 0,
       "subject": "Task 1: Initialize uni-app project and configure platform settings",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [],
       "description": "**Goal:** Scaffold the uni-app project and configure all platform settings so the app compiles to WeChat mini program format.\n\n**Files:**\n- Create: `package.json`, `vite.config.js`, `index.html`\n- Create: `manifest.json`, `pages.json`, `uni.scss`\n- Create: `App.vue`, `main.js`\n- Create: `static/` directory with placeholder tab icons\n\n**Acceptance Criteria:**\n- [ ] `npm install` completes without errors\n- [ ] Project compiles to `dist/dev/mp-weixin/` with `npm run dev:mp-weixin`\n- [ ] WeChat DevTools can open the compiled output\n- [ ] pages.json defines 4 pages + tab bar with 2 tabs\n\n**Verify:** `npm run dev:mp-weixin` → output appears in `dist/dev/mp-weixin/`\n\n```json:metadata\n{\"files\": [\"package.json\", \"vite.config.js\", \"index.html\", \"manifest.json\", \"pages.json\", \"uni.scss\", \"App.vue\", \"main.js\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"npm install completes without errors\", \"Project compiles to dist/dev/mp-weixin/\", \"WeChat DevTools can open the compiled output\", \"pages.json defines 4 pages + tab bar with 2 tabs\"]}\n```"
     },
@@ -12,51 +12,72 @@
       "id": 1,
       "subject": "Task 2: Cloud development setup and data access layer",
       "status": "pending",
-      "blockedBy": [0],
+      "blockedBy": [
+        0
+      ],
       "description": "**Goal:** Create the cloud initialization module and all database CRUD helper functions.\n\n**Files:**\n- Create: `utils/cloud.js`\n\n**Acceptance Criteria:**\n- [ ] `initCloud()` initializes WeChat cloud environment\n- [ ] All CRUD functions export correctly: `getCases`, `getCaseById`, `addCase`, `getComments`, `addComment`, `toggleLike`, `toggleFavorite`, `getMyUploads`, `getMyFavorites`, `checkLikeStatus`, `checkFavoriteStatus`\n\n**Verify:** Import functions in a page and confirm no import/compile errors.\n\n```json:metadata\n{\"files\": [\"utils/cloud.js\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"initCloud() initializes WeChat cloud environment\", \"All CRUD functions export and compile correctly\"]}\n```"
     },
     {
       "id": 2,
       "subject": "Task 3: Build shared UI components (case-card and tag-selector)",
       "status": "pending",
-      "blockedBy": [0],
+      "blockedBy": [
+        0
+      ],
       "description": "**Goal:** Create the two reusable components used across pages: case-card for displaying case previews, and tag-selector for multi-level tag filtering.\n\n**Files:**\n- Create: `components/case-card/case-card.vue`\n- Create: `components/tag-selector/tag-selector.vue`\n\n**Acceptance Criteria:**\n- [ ] case-card shows name, first image thumbnail, tag chips, description preview, and like/collect counts\n- [ ] case-card emits `click` event with case data\n- [ ] tag-selector renders three-level tag groups\n- [ ] tag-selector emits `change` event with selected tags array\n\n**Verify:** Import both components in a page; app compiles without errors.\n\n```json:metadata\n{\"files\": [\"components/case-card/case-card.vue\", \"components/tag-selector/tag-selector.vue\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"case-card shows name, image, tags, description, stats\", \"case-card emits click event\", \"tag-selector renders three-level tag groups\", \"tag-selector emits change event with selected tags\"]}\n```"
     },
     {
       "id": 3,
       "subject": "Task 4: Build the case discovery page",
       "status": "pending",
-      "blockedBy": [1, 2],
+      "blockedBy": [
+        1,
+        2
+      ],
       "description": "**Goal:** Build the main tab page where users browse cases with category filtering and search.\n\n**Files:**\n- Create: `pages/index/index.vue`\n\n**Acceptance Criteria:**\n- [ ] Page shows search bar at top\n- [ ] Tag-selector component visible for category filtering\n- [ ] Case card list renders from cloud DB\n- [ ] Clicking a card navigates to detail page with case ID\n- [ ] Search input filters cases by name\n- [ ] Pull-to-refresh reloads the list\n\n**Verify:** Compile and run in WeChat DevTools. Search bar, tags, and case list render.\n\n```json:metadata\n{\"files\": [\"pages/index/index.vue\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"Search bar at top\", \"Tag-selector visible for filtering\", \"Case card list renders\", \"Click card navigates to detail\", \"Search filters by name\", \"Pull-to-refresh works\"]}\n```"
     },
     {
       "id": 4,
       "subject": "Task 5: Build the case detail page",
       "status": "pending",
-      "blockedBy": [1, 2],
+      "blockedBy": [
+        1,
+        2
+      ],
       "description": "**Goal:** Build the detail page showing full case info with like, collect, and comment interactions.\n\n**Files:**\n- Create: `pages/detail/detail.vue`\n\n**Acceptance Criteria:**\n- [ ] Receives case ID via `onLoad` query parameter\n- [ ] Loads and displays full case data (name, tags, description, images)\n- [ ] Image swiper for multiple images\n- [ ] Like button toggles, updating likeCount and button state\n- [ ] Collect button toggles, updating collectCount and button state\n- [ ] Comment input submits new comments\n- [ ] Comment list renders below case info\n\n**Verify:** Navigate from index to detail page. Case info renders. Like, collect, comment all function.\n\n```json:metadata\n{\"files\": [\"pages/detail/detail.vue\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"Receives case ID via onLoad\", \"Displays full case data\", \"Image swiper for multiple images\", \"Like toggles with count update\", \"Collect toggles with count update\", \"Comment input and submission works\", \"Comment list renders\"]}\n```"
     },
     {
       "id": 5,
       "subject": "Task 6: Build the upload case page",
       "status": "pending",
-      "blockedBy": [1, 2],
+      "blockedBy": [
+        1,
+        2
+      ],
       "description": "**Goal:** Build the form page for uploading new cases with image selection and cloud storage upload.\n\n**Files:**\n- Create: `pages/upload/upload.vue`\n\n**Acceptance Criteria:**\n- [ ] Form fields: name input, description textarea, tag selector\n- [ ] Image picker opens phone gallery, supports up to 9 images\n- [ ] Images upload to cloud storage; returned file IDs stored\n- [ ] Submit saves case to cloud DB and navigates back + shows success toast\n- [ ] Form validates required fields (name is required)\n\n**Verify:** Open upload page, fill form, select images, submit. Verify case appears in cloud DB.\n\n```json:metadata\n{\"files\": [\"pages/upload/upload.vue\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"Form fields visible\", \"Image picker supports up to 9 images\", \"Images upload to cloud storage\", \"Submit saves to cloud DB and redirects\", \"Name field validated as required\"]}\n```"
     },
     {
       "id": 6,
       "subject": "Task 7: Build the profile page",
       "status": "pending",
-      "blockedBy": [1, 2],
+      "blockedBy": [
+        1,
+        2
+      ],
       "description": "**Goal:** Build the personal center tab page showing user stats, upload history, and favorites.\n\n**Files:**\n- Create: `pages/profile/profile.vue`\n\n**Acceptance Criteria:**\n- [ ] Shows upload count and favorite count at top\n- [ ] My uploads list renders user's cases with tap to detail\n- [ ] My favorites list renders favorited cases\n- [ ] Segmented control switches between uploads and favorites\n\n**Verify:** Open profile tab. Stats and lists render. Tap navigates to detail.\n\n```json:metadata\n{\"files\": [\"pages/profile/profile.vue\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"Shows upload and favorite counts\", \"My uploads list renders\", \"My favorites list renders\", \"Segmented control switches tabs\"]}\n```"
     },
     {
       "id": 7,
       "subject": "Task 8: Integration and final verification",
       "status": "pending",
-      "blockedBy": [3, 4, 5, 6],
+      "blockedBy": [
+        3,
+        4,
+        5,
+        6
+      ],
       "description": "**Goal:** Ensure all pages connect correctly, navigation flows work end-to-end, and the app is ready for testing in WeChat DevTools.\n\n**Files:**\n- Modify: `pages.json` — confirm all routes correct\n- Create: `cloudfunctions/` placeholder directory\n- Create: `.gitignore`\n\n**Acceptance Criteria:**\n- [ ] All 4 pages compile without errors\n- [ ] Tab bar switches between index and profile correctly\n- [ ] Index to detail navigation works via case card tap\n- [ ] Upload page redirects to index after successful submission\n- [ ] Profile to detail navigation works for both uploads and favorites\n- [ ] All cloud DB operations are wired with correct collection names\n- [ ] No console errors on app launch\n\n**Verify:** Load project in WeChat DevTools and walk through complete user flow: browse → detail → interact → upload → profile.\n\n```json:metadata\n{\"files\": [\"pages.json\", \".gitignore\", \"cloudfunctions/\"], \"verifyCommand\": \"npm run dev:mp-weixin\", \"acceptanceCriteria\": [\"All 4 pages compile\", \"Tab bar switches correctly\", \"Index to detail navigation works\", \"Upload redirects to index\", \"Profile to detail navigation works\", \"Cloud DB collection names correct\", \"No console errors on launch\"]}\n```"
     }
   ],
-  "lastUpdated": "2026-05-26T07:00:00Z"
+  "lastUpdated": "2026-05-26T15:10:00Z"
 }
